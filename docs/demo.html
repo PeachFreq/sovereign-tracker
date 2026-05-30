@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  @page { size: Letter; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg:#0a0a0a; --surface:#141414; --surface2:#1b1b1b; --border:#262626;
+    --text:#e7e7e7; --dim:#8a8a8a; --faint:#5f5f5f;
+    --amber:#f59e0b; --amber-dim:#78350f; --green:#22c55e;
+  }
+  html,body{ background:#000; color:var(--text);
+    font-family:-apple-system,'Inter','Segoe UI',system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased; }
+  .page{
+    width:8.5in; height:11in; background:var(--bg);
+    padding:0.52in 0.6in; position:relative; overflow:hidden;
+    page-break-after:always; display:flex; flex-direction:column;
+  }
+  .page:last-child{ page-break-after:auto; }
+
+  /* ---------- header ---------- */
+  .top{ display:flex; align-items:flex-start; justify-content:space-between;
+    border-bottom:1px solid var(--border); padding-bottom:14px; margin-bottom:16px; }
+  .brand{ display:flex; align-items:center; gap:11px; }
+  .mark{ width:34px; height:34px; border-radius:9px;
+    background:linear-gradient(150deg,var(--amber),#b45309);
+    display:flex; align-items:center; justify-content:center;
+    font-size:19px; box-shadow:0 0 0 1px var(--amber-dim); }
+  h1{ font-size:21px; font-weight:800; letter-spacing:-0.02em; line-height:1; }
+  .sub{ font-size:11px; color:var(--dim); margin-top:4px; letter-spacing:0.02em; }
+  .meta{ text-align:right; font-size:9.5px; color:var(--faint);
+    line-height:1.6; letter-spacing:0.04em; text-transform:uppercase; }
+  .meta b{ color:var(--dim); font-weight:600; }
+
+  .lede{ font-size:12px; line-height:1.5; color:#cfcfcf; margin-bottom:11px; }
+  .lede b{ color:var(--text); }
+  .amber{ color:var(--amber); }
+  .green{ color:var(--green); }
+
+  /* ---------- section label ---------- */
+  .label{ font-size:9.5px; letter-spacing:0.18em; text-transform:uppercase;
+    color:var(--faint); margin-bottom:9px; font-weight:600; }
+
+  /* ---------- screenshots ---------- */
+  .shots{ display:flex; gap:22px; justify-content:center; margin-bottom:4px; }
+  .shot{ flex:1; max-width:1.92in; }
+  .frame{ border:1px solid var(--border); border-radius:16px; overflow:hidden;
+    background:#000; box-shadow:0 8px 26px rgba(0,0,0,0.55); }
+  .frame img{ width:100%; display:block; }
+  .cap{ text-align:center; font-size:10px; color:var(--dim); margin-top:8px; line-height:1.4; }
+  .cap b{ color:var(--text); display:block; font-size:11px; margin-bottom:1px;
+    letter-spacing:0.03em; }
+
+  /* ---------- feature row ---------- */
+  .feat{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin-top:6px; }
+  .card{ background:var(--surface); border:1px solid var(--border);
+    border-radius:10px; padding:11px 12px; }
+  .card .h{ font-size:11px; font-weight:700; margin-bottom:4px; }
+  .card .h .ic{ margin-right:6px; }
+  .card p{ font-size:9.8px; color:var(--dim); line-height:1.5; }
+
+  .filler{ flex:1; }
+  .foot{ border-top:1px solid var(--border); padding-top:10px; margin-top:14px;
+    display:flex; justify-content:space-between; font-size:9px; color:var(--faint);
+    letter-spacing:0.05em; }
+
+  /* ---------- page 2 ---------- */
+  .grid2{ display:grid; grid-template-columns:1.05fr 0.95fr; gap:20px; }
+  table{ width:100%; border-collapse:collapse; font-size:10px; }
+  th{ text-align:left; color:var(--faint); font-weight:600; font-size:8.5px;
+    letter-spacing:0.1em; text-transform:uppercase; padding:0 8px 6px 0;
+    border-bottom:1px solid var(--border); }
+  td{ padding:4.5px 8px 4.5px 0; border-bottom:1px solid #161616; color:#d2d2d2;
+    vertical-align:top; }
+  td .q{ color:var(--faint); font-variant-numeric:tabular-nums; }
+  tr.sov td{ color:var(--amber); font-weight:600; }
+  .tag{ display:inline-block; font-size:8px; padding:1px 5px; border-radius:5px;
+    background:var(--amber-dim); color:var(--amber); letter-spacing:0.08em;
+    vertical-align:middle; margin-left:6px; font-weight:700; }
+
+  .term{ background:#0c0c0c; border:1px solid var(--border); border-radius:10px;
+    padding:12px 13px; overflow:hidden; }
+  .term .bar{ display:flex; gap:6px; margin-bottom:9px; }
+  .term .bar i{ width:9px; height:9px; border-radius:50%; display:inline-block; }
+  pre{ font-family:'SF Mono','Menlo','Consolas',monospace; font-size:8.1px;
+    line-height:1.5; color:#bcbcbc; white-space:pre; }
+  pre .hd{ color:var(--amber); }
+  pre .dot{ color:var(--green); }
+  pre .fire{ color:var(--amber); }
+
+  .api td code{ font-family:'SF Mono',Menlo,monospace; font-size:9.5px; color:#e7e7e7; }
+  .method{ font-family:'SF Mono',Menlo,monospace; font-size:8.5px; font-weight:700;
+    padding:1px 5px; border-radius:4px; letter-spacing:0.03em; }
+  .get{ background:rgba(34,197,94,0.14); color:var(--green); }
+  .post{ background:rgba(245,158,11,0.16); color:var(--amber); }
+
+  .stack{ display:flex; flex-direction:column; gap:14px; }
+  .blk .label{ margin-bottom:7px; }
+  .flow{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-size:9.5px; }
+  .node{ background:var(--surface); border:1px solid var(--border); border-radius:7px;
+    padding:7px 9px; line-height:1.3; }
+  .node b{ display:block; font-size:10px; color:var(--text); }
+  .node span{ color:var(--faint); font-size:8.5px; }
+  .arr{ color:var(--amber); font-size:13px; }
+
+  .reuse{ background:linear-gradient(180deg,#15110a,#0f0d08);
+    border:1px solid var(--amber-dim); border-radius:10px; padding:12px 14px; }
+  .reuse .h{ font-size:11px; font-weight:700; color:var(--amber); margin-bottom:6px;
+    letter-spacing:0.03em; }
+  .reuse ul{ list-style:none; }
+  .reuse li{ font-size:9.8px; color:#cdbfa6; line-height:1.5; padding-left:14px;
+    position:relative; margin-bottom:3px; }
+  .reuse li::before{ content:'▸'; position:absolute; left:0; color:var(--amber); }
+  .reuse li b{ color:#f4e3c4; }
+
+  .run code{ font-family:'SF Mono',Menlo,monospace; font-size:9px; color:var(--green); }
+  .runline{ font-size:9.5px; color:var(--dim); line-height:1.7; }
+</style>
+</head>
+<body>
+
+<!-- ============ PAGE 1 ============ -->
+<section class="page">
+  <div class="top">
+    <div class="brand">
+      <div class="mark">▲</div>
+      <div>
+        <h1>Sovereign Work Tracker</h1>
+        <div class="sub">A 10-question daily accountability system · CSV core → REST API → installable PWA</div>
+      </div>
+    </div>
+    <div class="meta">
+      <div><b>Build</b> v1</div>
+      <div><b>Stack</b> Python · FastAPI · React 19</div>
+      <div><b>Capture</b> May 30, 2026</div>
+    </div>
+  </div>
+
+  <p class="lede">
+    Every morning the tracker asks the same <b>ten yes/no questions</b> — and answering them
+    takes one tap each. The first six are <b>hierarchical</b>: you can't claim Q4 without Q3,
+    Q3 without Q2. They climb toward a single non-negotiable — the
+    <b class="amber">Sovereign Block: two full hours of creative writing before work begins.</b>
+    Answers persist to a plain CSV, roll up into weekly grids and streaks, and surface on an
+    iPhone home-screen tile. <b>This file is a tour of what the repo produces today.</b>
+  </p>
+
+  <div class="label">The app — installed as a home-screen PWA</div>
+  <div class="shots">
+    <div class="shot">
+      <div class="frame"><img src="assets/checkin.png" alt="Check-in screen"></div>
+      <div class="cap"><b>Daily Check-in</b>Ten tap-targets grouped into Morning · Foundations ·
+        Evening. The Sovereign Block is visually elevated; the live score tallies as you tap.</div>
+    </div>
+    <div class="shot">
+      <div class="frame"><img src="assets/dashboard.png" alt="Dashboard screen"></div>
+      <div class="cap"><b>Dashboard</b>Streak counter, weekly averages, a 7×10 dot grid,
+        and per-habit hit-rate bars — all driven live from the API.</div>
+    </div>
+  </div>
+
+  <div class="filler"></div>
+
+  <div class="label">What it does</div>
+  <div class="feat">
+    <div class="card">
+      <div class="h"><span class="ic">🔥</span>Streaks that mean something</div>
+      <p>The streak tracks one thing only — consecutive days hitting the 2-hour writing block.
+        It rewards the habit that matters, not busywork.</p>
+    </div>
+    <div class="card">
+      <div class="h"><span class="ic">📊</span>Weekly truth</div>
+      <p>Average score, best day, sovereign blocks landed, and a per-question hit rate so
+        weak spots (sleep, caffeine) are obvious at a glance.</p>
+    </div>
+    <div class="card">
+      <div class="h"><span class="ic">🗂️</span>Plain-text core</div>
+      <p>One CSV row per day is the single source of truth. No database, no lock-in — the
+        data layer everything else plugs into.</p>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span>SOVEREIGN WORK TRACKER</span>
+    <span>PAGE 1 / 2 · THE PRODUCT</span>
+  </div>
+</section>
+
+<!-- ============ PAGE 2 ============ -->
+<section class="page">
+  <div class="top">
+    <div class="brand">
+      <div class="mark">▲</div>
+      <div>
+        <h1>Under the Hood</h1>
+        <div class="sub">The ten questions, the CLI report, the REST surface, and the data flow</div>
+      </div>
+    </div>
+    <div class="meta">
+      <div><b>454</b> lines core py</div>
+      <div><b>4</b> REST endpoints</div>
+      <div><b>1</b> CSV data layer</div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <!-- left column -->
+    <div class="blk">
+      <div class="label">The 10 questions</div>
+      <table>
+        <thead><tr><th style="width:26px">#</th><th>Question</th><th style="width:74px">Block</th></tr></thead>
+        <tbody>
+          <tr><td class="q">Q1</td><td>Wake by 6am</td><td class="q">Morning</td></tr>
+          <tr><td class="q">Q2</td><td>Sit down at 6:00am</td><td class="q">Morning</td></tr>
+          <tr><td class="q">Q3</td><td>Work 6:00–7:00</td><td class="q">Morning</td></tr>
+          <tr><td class="q">Q4</td><td>Work 6:00–8:00</td><td class="q">Morning</td></tr>
+          <tr><td class="q">Q5</td><td>1 hour creative writing</td><td class="q">Morning</td></tr>
+          <tr class="sov"><td class="q" style="color:inherit">Q6</td><td>2 hours creative writing<span class="tag">SOVEREIGN</span></td><td>Morning</td></tr>
+          <tr><td class="q">Q7</td><td>Meditate 20+ min</td><td class="q">Foundations</td></tr>
+          <tr><td class="q">Q8</td><td>No caffeine after 12pm</td><td class="q">Foundations</td></tr>
+          <tr><td class="q">Q9</td><td>Asleep by 10pm</td><td class="q">Evening</td></tr>
+          <tr><td class="q">Q10</td><td>Asleep by 11pm</td><td class="q">Evening</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:9px;color:var(--faint);margin-top:7px;line-height:1.5">
+        Q1–Q6 are a ladder — each rung requires the one below it. The climb ends at the
+        sovereign block.</p>
+    </div>
+
+    <!-- right column -->
+    <div class="blk">
+      <div class="label">CLI weekly report &nbsp;·&nbsp; <span style="color:var(--dim)">python report.py</span></div>
+      <div class="term">
+        <div class="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></div>
+<pre><span class="hd">══════════════════════════════════════════
+  SOVEREIGN TRACKER — Week of May 25, 2026
+══════════════════════════════════════════</span>
+
+              Mon Tue Wed Thu Fri Sat Sun
+  ─────────────────────────────────────────
+  Q01 Wake by 6am   <span class="dot">● ● ● ● ● ●</span> ·
+  Q02 Sit by 6:00   <span class="dot">● ● ● ● ● ●</span> ·
+  Q03 Work 6–7am    <span class="dot">● ● ● ● ● ●</span> ·
+  Q04 Work 6–8am    <span class="dot">● ● ● ● ● ●</span> ·
+  Q05 1hr total     <span class="dot">● ● ● ● ● ●</span> ·
+  Q06 2hr total     <span class="fire">● ● ● ● ● ●</span> ·
+  Q07 Meditate      <span class="dot">● ● ●</span> ○ <span class="dot">● ●</span> ·
+  Q08 No caffeine   <span class="dot">● ●</span> ○ <span class="dot">● ● ●</span> ·
+  Q09 Asleep 10pm   <span class="dot">●</span> ○ <span class="dot">●</span> ○ <span class="dot">●</span> ○ ·
+  Q10 Asleep 11pm   <span class="dot">● ● ● ● ● ●</span> ·
+
+  Days logged:      6/7
+  Avg score:        9.2/10
+  Best day:         10/10
+  Sovereign blocks: 6/7  (2hr sessions)
+
+  <span class="fire">🔥 Current 2hr writing streak: 10 days</span>
+<span class="hd">══════════════════════════════════════════</span></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="stack" style="margin-top:16px">
+    <!-- API -->
+    <div class="blk">
+      <div class="label">REST API &nbsp;·&nbsp; <span style="color:var(--dim)">FastAPI · auto-documented at /docs</span></div>
+      <table class="api">
+        <thead><tr><th style="width:52px">Method</th><th style="width:140px">Route</th><th>Returns</th></tr></thead>
+        <tbody>
+          <tr><td><span class="method post">POST</span></td><td><code>/entry</code></td><td>Log/update a day from 10 booleans → score + highest morning Q</td></tr>
+          <tr><td><span class="method get">GET</span></td><td><code>/today</code></td><td>Today's entry if it exists (powers the pre-filled check-in)</td></tr>
+          <tr><td><span class="method get">GET</span></td><td><code>/report/week</code></td><td>7×10 grid, weekly stats, hit rates, current streak</td></tr>
+          <tr><td><span class="method get">GET</span></td><td><code>/report/history</code></td><td>Per-week rollups across all logged data</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- architecture + reuse side by side -->
+    <div class="grid2" style="gap:18px">
+      <div class="blk">
+        <div class="label">Architecture &amp; data flow</div>
+        <div class="flow">
+          <div class="node"><b>tracker.csv</b><span>source of truth · 1 row/day</span></div>
+          <span class="arr">→</span>
+          <div class="node"><b>log_entry · report</b><span>parse · stats · grid</span></div>
+          <span class="arr">→</span>
+          <div class="node"><b>FastAPI</b><span>JSON over HTTP</span></div>
+          <span class="arr">→</span>
+          <div class="node"><b>React PWA</b><span>home-screen tile</span></div>
+        </div>
+        <div class="run" style="margin-top:11px">
+          <div class="label" style="margin-bottom:5px">Run it</div>
+          <div class="runline">
+            <code>./start.sh</code> &nbsp;builds the UI, boots the API on :8765 and the<br>
+            static front-end on :8766, then prints a LAN URL to open<br>
+            on iPhone → <i>Share → Add to Home Screen</i>.
+          </div>
+        </div>
+      </div>
+
+      <div class="reuse">
+        <div class="h">Reusing this in another project</div>
+        <ul>
+          <li><b>The CSV schema</b> is the contract — 10 question columns + score + highest-morning-Q. Swap the questions, keep the engine.</li>
+          <li><b>report.py</b> is pure functions (streak, weekly_stats, grids) — importable with zero web deps.</li>
+          <li><b>The API</b> is a thin, CORS-open shim over those functions; point any front-end at it.</li>
+          <li><b>The PWA</b> is self-contained React 19 + Vite, themeable via a handful of CSS vars.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="filler"></div>
+  <div class="foot">
+    <span>SOVEREIGN WORK TRACKER</span>
+    <span>PAGE 2 / 2 · UNDER THE HOOD</span>
+  </div>
+</section>
+
+</body>
+</html>
